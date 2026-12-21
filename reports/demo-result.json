@@ -1,0 +1,145 @@
+{
+  "status": "complete",
+  "trace": [
+    {
+      "tool": "ingest",
+      "decision": "deterministic",
+      "status": "ok"
+    },
+    {
+      "tool": "policies",
+      "decision": "deterministic",
+      "status": "ok"
+    },
+    {
+      "tool": "report",
+      "decision": "deterministic",
+      "status": "ok"
+    }
+  ],
+  "state": {
+    "input": {
+      "limits": {
+        "meal": 50,
+        "travel": 400
+      },
+      "claims": [
+        {
+          "id": "E1",
+          "category": "meal",
+          "amount": 70,
+          "receipt": "R1"
+        },
+        {
+          "id": "E2",
+          "category": "travel",
+          "amount": 150,
+          "receipt": "R2"
+        },
+        {
+          "id": "E3",
+          "category": "meal",
+          "amount": 35,
+          "receipt": "R2"
+        },
+        {
+          "id": "E4",
+          "category": "meal",
+          "amount": 20,
+          "receipt": ""
+        }
+      ]
+    },
+    "ingest": [
+      {
+        "id": "E1",
+        "category": "meal",
+        "amount": 70,
+        "receipt": "R1"
+      },
+      {
+        "id": "E2",
+        "category": "travel",
+        "amount": 150,
+        "receipt": "R2"
+      },
+      {
+        "id": "E3",
+        "category": "meal",
+        "amount": 35,
+        "receipt": "R2"
+      },
+      {
+        "id": "E4",
+        "category": "meal",
+        "amount": 20,
+        "receipt": ""
+      }
+    ],
+    "policies": [
+      {
+        "id": "E1",
+        "amount": 70,
+        "flags": [
+          "over limit"
+        ]
+      },
+      {
+        "id": "E2",
+        "amount": 150,
+        "flags": [
+          "duplicate receipt"
+        ]
+      },
+      {
+        "id": "E3",
+        "amount": 35,
+        "flags": [
+          "duplicate receipt"
+        ]
+      },
+      {
+        "id": "E4",
+        "amount": 20,
+        "flags": [
+          "missing receipt"
+        ]
+      }
+    ],
+    "report": {
+      "review": [
+        {
+          "id": "E1",
+          "amount": 70,
+          "flags": [
+            "over limit"
+          ]
+        },
+        {
+          "id": "E2",
+          "amount": 150,
+          "flags": [
+            "duplicate receipt"
+          ]
+        },
+        {
+          "id": "E3",
+          "amount": 35,
+          "flags": [
+            "duplicate receipt"
+          ]
+        },
+        {
+          "id": "E4",
+          "amount": 20,
+          "flags": [
+            "missing receipt"
+          ]
+        }
+      ],
+      "flagged": 4,
+      "total": 275,
+      "payment_executed": false
+    }
+  }
+}

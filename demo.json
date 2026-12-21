@@ -1,0 +1,32 @@
+{
+  "limits": {
+    "meal": 50,
+    "travel": 400
+  },
+  "claims": [
+    {
+      "id": "E1",
+      "category": "meal",
+      "amount": 70,
+      "receipt": "R1"
+    },
+    {
+      "id": "E2",
+      "category": "travel",
+      "amount": 150,
+      "receipt": "R2"
+    },
+    {
+      "id": "E3",
+      "category": "meal",
+      "amount": 35,
+      "receipt": "R2"
+    },
+    {
+      "id": "E4",
+      "category": "meal",
+      "amount": 20,
+      "receipt": ""
+    }
+  ]
+}
