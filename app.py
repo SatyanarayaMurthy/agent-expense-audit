@@ -10,8 +10,12 @@ model=st.text_input("Installed local Ollama model (optional)")
 if st.button("Run workflow",type="primary"):
     try:
         result=run(json.loads(case),model or None)
+        if result["status"]=="complete":
+            st.success("Workflow completed")
+        else:
+            st.warning("Workflow status: "+result["status"])
         st.subheader("Execution trace")
-        st.dataframe(result["trace"],use_container_width=True)
+        st.dataframe(result["trace"],width="stretch")
         st.subheader("Result")
         st.json(result["state"])
         st.download_button("Download result JSON",json.dumps(result,indent=2),"result.json","application/json")

@@ -36,3 +36,5 @@ Optional LLM planner: install [Ollama](https://docs.ollama.com/quickstart), star
 - Synthetic expenses, not a fraud determination or payment approval.
 - Offline evaluation does not establish live LLM quality, production readiness, or real-world benchmark accuracy.
 - AI-assisted educational implementation; understand and adapt the code before interviews.
+
+The Streamlit UI shows explicit completion or incomplete status. Install requirements before running `python -m unittest discover -v`; it includes a Streamlit AppTest for valid and malformed input.
